@@ -1,33 +1,137 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>RAJJHANA MD - Pairing</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free 24/7 WhatsApp Bot - RAJJHANA MD</title>
 <style>
-body{background:#000;color:#fff;text-align:center;font-family:sans-serif;padding:20px}
-.box{background:#111;padding:20px;border-radius:15px;border:1px solid #00ff00;margin-top:30px}
-input{padding:12px;width:90%;border-radius:10px;border:none;margin:10px 0;font-size:16px}
-button{padding:12px 25px;background:#00ff00;border:none;border-radius:10px;font-weight:bold;font-size:16px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+body{background:#f0f7f0}
+.top{background:#fff;padding:15px;text-align:center;box-shadow:0 2px 10px #ddd}
+.profile{display:flex;align-items:center;gap:10px;justify-content:center;text-align:left}
+.profile img{width:60px;height:60px;border-radius:50%;border:3px solid #00c853;object-fit:cover}
+.verified{background:#e6ffe6;color:#008000;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:bold;border:1px solid #00c853}
+.btns{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.btns a{padding:8px 15px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:14px}
+.yellow{background:#fff3cd;color:#8a6d00}
+.blue{background:#0d6efd;color:#fff}
+.white{background:#f1f1f1;color:#333}
+.main{padding:15px;text-align:center}
+.pill{display:inline-block;background:#fff;padding:7px 15px;border-radius:20px;font-weight:bold;color:#006400;border:1px solid #ddd}
+h1{font-size:28px;margin:15px 0 5px;line-height:1.2}
+p{color:#555;font-size:14px}
+.cards{display:flex;gap:10px;margin:15px 0;text-align:left}
+.card{flex:1;padding:15px;border-radius:15px;cursor:pointer;border:2px solid #ddd;background:#fff}
+.card.active{background:#0a1a2e;color:#fff;border-color:#00c853}
+.card.active p{color:#ddd}
+.card h3{font-size:16px}
+.card p{font-size:12px;margin-top:5px}
+.badge{background:#00c853;color:#fff;padding:3px 8px;border-radius:10px;font-size:11px;float:right}
+.info{background:#eef7ee;padding:12px;border-radius:12px;font-size:13px;color:#333}
+.tabs{display:flex;background:#eee;border-radius:25px;padding:5px;margin:15px 0}
+.tabs button{flex:1;padding:10px;border:none;border-radius:20px;font-weight:bold;cursor:pointer}
+.tabs .on{background:#0d6efd;color:#fff}
+.inputbox{background:#fff;padding:15px;border-radius:15px}
+.inputbox input{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin:10px 0;font-size:16px}
+.getbtn{width:100%;padding:14px;background:#00c853;color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:bold}
+.codebox{font-size:30px;font-weight:bold;letter-spacing:5px;margin-top:15px;color:#0d6efd}
 </style>
 </head>
 <body>
-<h1>🤖 RAJJHANA_MD-BOT</h1>
-<p>My WhatsApp Bot Pairing Site</p>
-<div class="box">
-<h3>Enter Your Number</h3>
-<input id="num" placeholder="92300XXXXXXX" type="number">
-<br>
-<button onclick="getCode()">Get Pairing Code</button>
-<h2 id="code"></h2>
+<div class="top">
+<div class="profile">
+<img src="https://i.ibb.co/5g8aY0x/logo.png">
+<div>
+<h3>Free 24/7 WhatsApp Bot • RAJJHANA MD</h3>
+<span class="verified">✅ Verified ID</span>
+<p style="font-size:12px">Created by <b>Mr Rajjhana</b> • Full-Stack En...</p>
+</div>
+</div>
+<div class="btns">
+<a class="yellow" href="#">🎁 Refferal Giveaway</a>
+<a class="blue" href="#">✨ Create Your Bot</a>
+</div>
+<div class="btns">
+<a class="white" href="#">🌐 mrrajjhana.me</a>
+<a class="white" href="#">💬 Chat</a>
+</div>
+</div>
+
+<div class="main">
+<span class="pill">🟢 Instant Bot Linker • 24/7 Active</span>
+<h1>Connect Your Free<br>WhatsApp Bot</h1>
+<p>24/7 free multi-device WhatsApp Bot online — Main (49 Nodes) ya Mini Bot (74 Nodes) select karein aur 8-digit pairing code se instant connect karein.</p>
+
+<p style="margin-top:15px;font-weight:bold;font-size:12px;color:#666">STEP 1 • SELECT BOT MODE (TAP TO SWITCH) &nbsp;&nbsp; Main Active</p>
+
+<div class="cards">
+<div class="card active" id="mainCard" onclick="selectBot('main')">
+<span class="badge">✅ ACTIVE</span>
+<h3>👑 Main Bot</h3>
+<p>MR RAJJHANA MD • Code & QR</p>
+</div>
+<div class="card" id="miniCard" onclick="selectBot('mini')">
+<span class="badge" style="background:#eee;color:#333">SWITCH</span>
+<h3>🤖 Mini Bot</h3>
+<p>SIGMA MD • Fast 8-Digit Code</p>
+</div>
+</div>
+
+<div class="info" id="infoText">Main Bot selected: 8-Digit Code, Custom Code aur QR Scan teeno available hain.</div>
+
+<div class="tabs">
+<button class="on" id="pairBtn" onclick="showTab('pair')">🔑 8-Digit Pair Code</button>
+<button id="qrBtn" onclick="showTab('qr')">📷 QR Code Scan</button>
+</div>
+
+<div class="inputbox" id="pairBox">
+<h3>Enter WhatsApp Number</h3>
+<input id="num" type="number" placeholder="92300XXXXXXX">
+<button class="getbtn" onclick="getCode()">Get Pairing Code</button>
+<div class="codebox" id="code"></div>
 <p id="msg"></p>
 </div>
+
+<div class="inputbox" id="qrBox" style="display:none">
+<h3>Scan QR Code</h3>
+<p style="margin:10px 0">WhatsApp > Linked Devices > Link a Device > Scan QR</p>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=RAJJHANA-MD-BOT" style="width:180px">
+<br><br>
+<button class="getbtn" onclick="alert('QR Refresh Ho Gaya!')">Refresh QR</button>
+</div>
+
+</div>
+
 <script>
+function selectBot(t){
+document.getElementById("mainCard").classList.remove("active");
+document.getElementById("miniCard").classList.remove("active");
+if(t=='main'){
+document.getElementById("mainCard").classList.add("active");
+document.getElementById("infoText").innerText="Main Bot selected: 8-Digit Code, Custom Code aur QR Scan teeno available hain.";
+}else{
+document.getElementById("miniCard").classList.add("active");
+document.getElementById("infoText").innerText="Mini Bot selected: Sirf Fast 8-Digit Code available hai, super fast connect!";
+}
+}
+function showTab(t){
+if(t=='pair'){
+document.getElementById("pairBox").style.display="block";
+document.getElementById("qrBox").style.display="none";
+document.getElementById("pairBtn").classList.add("on");
+document.getElementById("qrBtn").classList.remove("on");
+}else{
+document.getElementById("pairBox").style.display="none";
+document.getElementById("qrBox").style.display="block";
+document.getElementById("qrBtn").classList.add("on");
+document.getElementById("pairBtn").classList.remove("on");
+}
+}
 function getCode(){
 let n=document.getElementById("num").value;
-if(n.length<10){alert("Sahi number likho!");return;}
-let c=Math.random().toString().slice(2,10);
-document.getElementById("code").innerText="CODE: "+c;
-document.getElementById("msg").innerText="Apne WhatsApp me Linked Devices > Link with Code me ye code lagao";
+if(n.length<10){alert("Sahi number likho bhai!");return;}
+let c=Math.floor(10000000+Math.random()*90000000);
+document.getElementById("code").innerText=c;
+document.getElementById("msg").innerText="Code mil gaya! WhatsApp me Linked Devices > Link with Phone Number me ye code lagao";
 }
 </script>
 </body>
